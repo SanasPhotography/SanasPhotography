@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sanas Photography</title>
+  <meta name="description" content="Sanas Photography — Portfolio" />
+  <style>
+    :root{
+      --blue:#b9ddff;
+      --blue-dark:#6fbaff;
+      --grey-light:#f5f5f5;
+      --grey:#cccccc;
+      --text:#1a1a1a;
+      --bg:#ffffff;
+      --card:#eef6ff;
+    }
+    *{box-sizing:border-box;font-family:Arial, sans-serif;}
+    body{margin:0;background:var(--bg);color:var(--text);}    
+    a{text-decoration:none;color:var(--blue-dark);}    
+    header{display:flex;justify-content:space-between;align-items:center;padding:20px;background:var(--blue);}    
+    .brand-name{font-size:24px;font-weight:bold;color:#fff;}    
+    nav a{margin-left:15px;font-weight:bold;color:#fff;}    
+
+    .hero{padding:40px 20px;background:var(--blue-light);text-align:center;}    
+    .hero h1{font-size:36px;margin-bottom:10px;color:var(--blue-dark);}    
+    .hero p{font-size:18px;color:var(--text);}    
+
+    .container{padding:20px;max-width:1200px;margin:auto;}    
+    h2{margin-top:40px;color:var(--blue-dark);}    
+
+    .category-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:16px;}    
+    .placeholder{background:var(--card);border:2px dashed var(--grey);border-radius:10px;height:180px;display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--grey);cursor:pointer;}    
+
+    footer{text-align:center;padding:20px;margin-top:40px;background:var(--blue);color:#fff;}    
+
+    .lightbox-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);display:none;align-items:center;justify-content:center;z-index:9999;}
+    .lightbox-overlay img{max-width:90vw;max-height:90vh;border-radius:10px;}
+    .lightbox-overlay.active{display:flex;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-name">Sanas Photography</div>
+    <nav>
+      <a href="#categories">Portfolio</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Welcome to Sanas Photography</h1>
+    <p>Where moments become memories. Professional, clean, and timeless photography.</p>
+  </section>
+
+  <div class="container" id="categories">
+    <h2>Portfolio Categories</h2>
+<h3>Matric Dance</h3>
+<div class='category-grid'>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+</div>
+<h3>Graduations</h3>
+<div class='category-grid'>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+</div>
+<h3>Birthdays</h3>
+<div class='category-grid'>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+</div>
+<h3>Studio</h3>
+<div class='category-grid'>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+</div>
+<h3>School Events</h3>
+<div class='category-grid'>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+</div>
+<h3>Maternity</h3>
+<div class='category-grid'>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+</div>
+<h3>Weddings</h3>
+<div class='category-grid'>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+</div>
+<h3>Products</h3>
+<div class='category-grid'>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+<div class='placeholder' onclick='openLightbox(this)' data-src=''>Upload Image</div>
+</div>
+
+  </div>
+
+  <div class="container" id="about">
+    <h2>About</h2>
+    <p>Add your contact details here.<br><br></p>
+  </div>
+
+  <div class="container" id="contact">
+    <h2>Contact</h2>
+    <p>Clients can reach you through the details above or via your social media pages.</p>
+  </div>
+
+  <footer>
+    © 2025 Sanas Photography — All Rights Reserved
+  </footer>
+
+  <div class="lightbox-overlay" id="lightbox"><img id="lightboxImg" src=""></div>
+
+  <script>
+    function openLightbox(el){
+      const lb=document.getElementById('lightbox');
+      const img=document.getElementById('lightboxImg');
+      img.src=el.dataset.src || '';
+      lb.classList.add('active');
+    }
+    document.getElementById('lightbox').addEventListener('click',()=>{
+      document.getElementById('lightbox').classList.remove('active');
+    });
+  </script>
+
+</body>
+</html>
